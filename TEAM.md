@@ -13,6 +13,6 @@ decides in the moment who does what.
 
 - Rakesh Patel
 - Ajit Kumar
-- Shrikanth Jha
+- Shrikant Jha
 - Shubhajit Ghorai
 - Saikat Jana
