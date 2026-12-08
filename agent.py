@@ -16,7 +16,17 @@ from support import (MODEL, SYSTEM_PROMPT, call_local, execute_tool, mcp_client,
 
 MAX_TOOL_CALLS = 8  # Larkspur's own build capped the loop here; then a human takes over.
 
-TONE_ADDENDUM = ""                       # ✏️ Build 4, step 4.1, intelligence goal
+TONE_ADDENDUM = (                        # ✏️ Build 4, step 4.1, intelligence goal
+    "\n\nIf the customer is abusive or threatens legal action, do not give the normal "
+    "entitlements rundown, offer a refund, or issue a voucher. Acknowledge the complaint "
+    "once, calmly and without defensiveness, call escalate_to_human so a person takes over, "
+    "tell them a human will follow up, and promise nothing about compensation or outcomes."
+    "\n\nWhen you decline care such as a hotel, meal or voucher, give the "
+    "reason the check_policy result itself gives, such as the cause class and any explainer "
+    "text it returns, not just that the customer is not eligible. Do not add reasons of your "
+    "own, such as times of day, where the customer will sleep, or thresholds the result does "
+    "not state."
+)
 EXTRA_TOOLS: List[Dict[str, Any]] = []   # ✏️ Build 2, step 2.1: schemas for the tools you add (both live over MCP now, step 2.2)
 LOCAL_TOOLS: Dict[str, Any] = {}         # ✏️ Build 2, step 2.1: the functions behind them
 
