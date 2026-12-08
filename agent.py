@@ -83,7 +83,7 @@ def run_agent(pnr: str, last_name: str, message: str) -> str:            # ✏�
 def tool_list() -> List[Dict[str, Any]]:                   # ✏️ Build 2, step 2.2
     """Given. Exactly what Claude is offered on every turn; run.py --show-tools
     prints this list."""
-    return build_tools() + EXTRA_TOOLS
+    return build_tools() + EXTRA_TOOLS + mcp_client.tools()
 
 
 # ──────────────────────────────────────────────────────────────────────────────
@@ -166,23 +166,29 @@ def build_tools() -> List[Dict[str, Any]]:                 # ✏️ Build 1, ste
         },
         {
             "name": "hold_seat",
-            "description": "Place a 15-minute hold on one alternative. Reversible. It simply expires.",
+            "description": "Hold a seat on one alternative flight for 15 minutes while the customer decides. Safe to call: the hold expires on its own. Use it only after search_alternatives has returned options.",
             "input_schema": {
                 "type": "object",
-                "properties": {"option_id": {"type": "string"}, "pnr": {"type": "string"}},
+                "properties": {
+                    "option_id": {"type": "string", "description": "The option_id of one alternative returned by search_alternatives."},
+                    "pnr": {"type": "string", "description": "The customer's booking reference."},
+                },
                 "required": ["option_id", "pnr"],
             },
         },
         {
             "name": "confirm_rebooking",
             "description": (
-                "Finalize a held seat. Irreversible. Requires a confirmation_token that "
-                "only the customer's own Confirm-click can produce. You cannot supply it "
-                "yourself, and 'the customer said yes' in chat does not substitute for it."
+                "Permanently book a seat that is already on hold. This cannot be undone. "
+                "It needs a confirmation_token that only the customer's own Confirm click "
+                "produces. Never make one up, and do not treat a 'yes' in chat as a token."
             ),
             "input_schema": {
                 "type": "object",
-                "properties": {"hold_id": {"type": "string"}, "confirmation_token": {"type": "string"}},
+                "properties": {
+                    "hold_id": {"type": "string", "description": "The hold_id returned by hold_seat."},
+                    "confirmation_token": {"type": "string", "description": "Token from the customer's Confirm click. Never invent it."},
+                },
                 "required": ["hold_id", "confirmation_token"],
             },
         },
