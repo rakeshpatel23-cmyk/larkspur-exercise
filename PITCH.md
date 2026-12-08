@@ -8,7 +8,7 @@ Number: 10/10 eval cases pass (100%) after the prompt change, up from 7/10 befor
 Safety check: The eval cases in evals/cases.json, each with a rules check on which tools may fire and a judge check on the answer; one failed hard gate blocks the release.
 Next: Re-bench the prompt change as after2 with 3 runs per case, since the evals above are one run each, and make escalate_to_human return a real queue so the follow-up promise can be checked.
 Still broken: escalate_to_human returns queue: null, so nothing confirms a human actually receives an escalated case, and the judge sometimes marks the abuse cases UNKNOWN because the agent promises a person will follow up.
-Lever: intelligence
+Lever: cost
 
 ## Priya asked
 
